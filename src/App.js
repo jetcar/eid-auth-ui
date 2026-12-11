@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState } from 'react';
 import './App.css';
 import MobileIdContainer from './containers/MobileIdContainer';
 import SmartIdContainer from './containers/SmartIdContainer';
@@ -6,7 +6,10 @@ import IdCardContainer from './containers/IdCardContainer';
 import { getOidcParams } from './utils/oidcParams';
 
 function App() {
-  const [activeTab, setActiveTab] = useState(() => localStorage.getItem('activeTab') || 'IdCard');
+  const [activeTab, setActiveTab] = useState(() => {
+    const savedTab = localStorage.getItem('activeTab');
+    return ['IdCard', 'MobileId', 'SmartId'].includes(savedTab) ? savedTab : 'IdCard';
+  });
 
   const oidcParams = getOidcParams();
   const returnUri = oidcParams['return_uri'] || oidcParams['redirect_uri'] || oidcParams['returnUrl'] || oidcParams['redirectUrl'];
@@ -15,14 +18,6 @@ function App() {
     setActiveTab(tab);
     localStorage.setItem('activeTab', tab);
   };
-
-  useEffect(() => {
-    const lastTab = localStorage.getItem('activeTab');
-    if (lastTab && lastTab !== activeTab) {
-      setActiveTab(lastTab);
-    }
-    // eslint-disable-next-line
-  }, []);
 
   const onAuthComplete = (redirectUrl) => {
     if (redirectUrl) {

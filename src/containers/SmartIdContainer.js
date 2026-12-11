@@ -49,12 +49,6 @@ export default function SmartIdContainer({ returnUri, onAuthComplete, syncPerson
     });
   };
 
-  React.useEffect(() => {
-    return () => {
-      smartId.stopPolling();
-    };
-  }, [smartId]);
-
   return (
     <SmartIdTab
       smartCountry={smartCountry}

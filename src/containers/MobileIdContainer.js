@@ -52,12 +52,6 @@ export default function MobileIdContainer({ returnUri, onAuthComplete, syncPerso
     });
   };
 
-  React.useEffect(() => {
-    return () => {
-      mobileId.stopPolling();
-    };
-  }, [mobileId]);
-
   return (
     <MobileIdTab
       mobileCountry={mobileCountry}
