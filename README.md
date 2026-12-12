@@ -108,10 +108,28 @@ npm test
 
 ## Notes
 
-- Requires Node.js 18+ and npm
+- Requires Node.js 22+ and npm
 - See `package.json` for dependencies
 - OIDC parameters are passed via URL and appended to API requests
 
 ## License
 
 This project is licensed under the MIT License - see the [LICENSE](../LICENSE) file for details.
+
+## Automated quality checks
+
+Use Node.js 22 or newer (the project CI uses Node.js 24) and install with `npm ci`.
+
+```sh
+npm run test:unit
+npm run test:coverage
+npm run test:mutation
+```
+
+The unit suite mocks HTTP and Web eID; it does not initiate a real identity-provider session. It exercises request encoding and OIDC propagation, method selection and keyboard navigation, form validation/autofill, and authentication completion, errors, retries, cancellation and stale responses.
+
+Coverage is collected for all application JavaScript except the browser mounting entry point (`src/index.js`), optional telemetry (`src/reportWebVitals.js`) and test setup. The gate requires 90% statements, functions and lines and 85% branches. Reports are written to `coverage/lcov-report/index.html` and `coverage/coverage-summary.json`.
+
+Stryker mutates the same application scope, including the form and container code. It does not exclude mutation operators or individual survivors. The mutation gate requires at least 80%; a surviving mutation must be assessed rather than being assumed equivalent. Reports are written to `reports/mutation/mutation.html` and `reports/mutation/mutation.json`.
+
+The Stryker sandbox uses `stryker-tmp/` because Jest on Windows can skip tests in a dot-prefixed sandbox directory. Sandboxes and reports remain local and are git-ignored; `cleanTempDir: false` preserves diagnostic artifacts. Configuration follows the [Stryker React guide](https://stryker-mutator.io/docs/stryker-js/guides/react/) and [Windows troubleshooting guidance](https://stryker-mutator.io/docs/stryker-js/troubleshooting/#no-tests-executed---jest-runner).

@@ -10,7 +10,7 @@ export async function startMobileId({ personalCode, phoneNumber, countryCode }) 
 }
 
 export async function checkMobileId(sessionId) {
-  const url = appendOidcParamsToUrl(`mobileid/check?sessionId=${sessionId}`);
+  const url = appendOidcParamsToUrl(`mobileid/check?sessionId=${encodeURIComponent(sessionId)}`);
   const res = await fetch(url);
   if (!res.ok) throw new Error(`GET /mobileid/check server error: ${res.status}`);
   return res.json();
@@ -25,7 +25,7 @@ export async function startSmartId({ country, personalCode }) {
 }
 
 export async function checkSmartId(sessionId) {
-  const url = appendOidcParamsToUrl(`smartid/check?sessionId=${sessionId}`);
+  const url = appendOidcParamsToUrl(`smartid/check?sessionId=${encodeURIComponent(sessionId)}`);
   const res = await fetch(url);
   if (!res.ok) throw new Error(`GET /smartid/check server error: ${res.status}`);
   return res.json();

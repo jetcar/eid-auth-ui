@@ -1,0 +1,35 @@
+{
+  "$schema": "./node_modules/@stryker-mutator/core/schema/stryker-schema.json",
+  "testRunner": "jest",
+  "jest": {
+    "projectType": "create-react-app"
+  },
+  "mutate": [
+    "src/**/*.{js,jsx}",
+    "!src/**/*.test.{js,jsx}",
+    "!src/setupTests.js",
+    "!src/index.js",
+    "!src/reportWebVitals.js"
+  ],
+  "coverageAnalysis": "perTest",
+  "concurrency": 2,
+  "cleanTempDir": false,
+  "reporters": ["clear-text", "progress", "html", "json"],
+  "clearTextReporter": {
+    "reportTests": false,
+    "reportMutants": false
+  },
+  "thresholds": {
+    "high": 90,
+    "low": 80,
+    "break": 80
+  },
+  "ignorePatterns": [
+    "coverage",
+    "build",
+    "reports",
+    ".stryker-tmp",
+    "stryker-tmp"
+  ],
+  "tempDirName": "stryker-tmp"
+}

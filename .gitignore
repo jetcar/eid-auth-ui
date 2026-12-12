@@ -21,3 +21,8 @@
 npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
+
+# Mutation testing artifacts (kept locally)
+/.stryker-tmp/
+/reports/
+/stryker-tmp/

@@ -11,6 +11,7 @@ export function getOidcParams() {
 
 export function appendOidcParamsToUrl(url) {
   const params = new URLSearchParams(window.location.search);
+  if (!params.toString()) return url;
   if (url.includes('?')) {
     return url + '&' + params.toString();
   } else {
