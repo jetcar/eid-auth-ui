@@ -4,7 +4,12 @@ import { useSmartId } from '../hooks/useSmartId';
 
 const COUNTRY_LIST = ['Estonia', 'Latvia', 'Lithuania'];
 
-export default function SmartIdContainer({ returnUri, onAuthComplete, syncPersonalCode, syncCountry }) {
+export default function SmartIdContainer({
+  returnUri,
+  onAuthComplete,
+  syncPersonalCode,
+  syncCountry,
+}) {
   const [smartCountry, setSmartCountry] = useState(COUNTRY_LIST[0]);
   const [smartPersonalCode, setSmartPersonalCode] = useState('');
   const [smartSessionId, setSmartSessionId] = useState('');
@@ -23,16 +28,16 @@ export default function SmartIdContainer({ returnUri, onAuthComplete, syncPerson
     }
   }, [syncPersonalCode, syncCountry, smartPersonalCode, smartCountry]);
 
-  const handleContinue = () => {
+  const handleContinue = (params) => {
     smartId.handleContinue(
       {
-        country: smartCountry,
-        personalCode: smartPersonalCode
+        country: params.country,
+        personalCode: params.personalCode,
       },
       setSmartSessionId,
       setSmartCode,
       setSmartStatus,
-      onAuthComplete
+      onAuthComplete,
     );
   };
 
@@ -51,6 +56,8 @@ export default function SmartIdContainer({ returnUri, onAuthComplete, syncPerson
 
   return (
     <SmartIdTab
+      phase={smartId.phase}
+      hasReturn={Boolean(returnUri)}
       smartCountry={smartCountry}
       setSmartCountry={setSmartCountry}
       smartPersonalCode={smartPersonalCode}
@@ -65,4 +72,3 @@ export default function SmartIdContainer({ returnUri, onAuthComplete, syncPerson
 }
 
 export { COUNTRY_LIST };
-

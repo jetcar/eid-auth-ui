@@ -4,7 +4,12 @@ import { useMobileId } from '../hooks/useMobileId';
 
 const COUNTRY_LIST = ['Estonia', 'Latvia', 'Lithuania'];
 
-export default function MobileIdContainer({ returnUri, onAuthComplete, syncPersonalCode, syncCountry }) {
+export default function MobileIdContainer({
+  returnUri,
+  onAuthComplete,
+  syncPersonalCode,
+  syncCountry,
+}) {
   const [mobileCountry, setMobileCountry] = useState(COUNTRY_LIST[0]);
   const [mobilePersonalCode, setMobilePersonalCode] = useState('');
   const [mobilePhoneNumber, setMobilePhoneNumber] = useState('');
@@ -27,14 +32,14 @@ export default function MobileIdContainer({ returnUri, onAuthComplete, syncPerso
   const handleContinue = (params) => {
     mobileId.handleContinue(
       {
-        personalCode: mobilePersonalCode,
+        personalCode: params.personalCode,
         phoneNumber: params.phoneNumber,
-        countryCode: params.countryCode
+        countryCode: params.countryCode,
       },
       setMobileSessionId,
       setMobileCode,
       setMobileStatus,
-      onAuthComplete
+      onAuthComplete,
     );
   };
 
@@ -54,6 +59,8 @@ export default function MobileIdContainer({ returnUri, onAuthComplete, syncPerso
 
   return (
     <MobileIdTab
+      phase={mobileId.phase}
+      hasReturn={Boolean(returnUri)}
       mobileCountry={mobileCountry}
       setMobileCountry={setMobileCountry}
       mobilePersonalCode={mobilePersonalCode}
@@ -70,4 +77,3 @@ export default function MobileIdContainer({ returnUri, onAuthComplete, syncPerso
 }
 
 export { COUNTRY_LIST };
-

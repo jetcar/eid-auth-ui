@@ -1,21 +1,38 @@
-import React from 'react';
-
-export default function IdCardTab(props) {
-  const { handleIdCardReturn, handleWebEidLogin } = props;
-
+import { AuthActions, AuthStatus } from './PhoneAuthForm';
+export default function IdCardTab({
+  handleIdCardReturn,
+  handleWebEidLogin,
+  phase,
+  error,
+  hasReturn,
+}) {
   return (
-    <div>
-      <div>Login with IdCard</div>
-      <button
-        className="continue-btn return-btn"
-        onClick={handleIdCardReturn}
-      >
-        Return
-      </button>
-      <button className="continue-btn" id="webeid-auth-button" onClick={handleWebEidLogin}>
-        Continue
-      </button>
-    </div>
+    <>
+      <h3>Sign in with ID-card</h3>
+      <p className="method-description">Keep your ID-card and PIN1 ready.</p>
+      <ol className="setup-steps">
+        <li>
+          <span className="step-number">1</span>
+          <div>
+            <strong>Connect your card</strong>
+            <small>Insert your ID-card into the card reader.</small>
+          </div>
+        </li>
+        <li>
+          <span className="step-number">2</span>
+          <div>
+            <strong>Confirm it’s you</strong>
+            <small>Continue, then enter PIN1 in the Web eID window.</small>
+          </div>
+        </li>
+      </ol>
+      <AuthStatus phase={phase} status={error} />
+      <AuthActions
+        phase={phase}
+        onReturn={handleIdCardReturn}
+        onContinue={handleWebEidLogin}
+        hasReturn={hasReturn}
+      />
+    </>
   );
 }
-
